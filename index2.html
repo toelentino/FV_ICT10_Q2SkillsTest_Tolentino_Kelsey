@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>School Clubs</title>
+  <style>
+    body { font-family: Century Gothic; background: #d1e8ff; padding: 20px; }
+    .club-info { margin-top: 20px; padding: 15px; background: #9ec0e3; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>OBMC Highschool Clubs</h1>
+
+  <!-- the dropdown menu -->
+  <select id="clubDropdown" onchange="showClub()">
+    <option value="">Select a Club</option>
+    <option value="Glee Club">Glee Club</option>
+    <option value="Math Club">Math Club</option>
+    <option value="Communication Arts Club">Communication Arts Club</option>
+    <option value="Marching Band">Marching Band</option>
+    <option value="Dance Club">Dance Club</option>
+    <option value="Science Club">Science Club</option>
+  </select>
+
+  <!-- Our club info is here ! -->
+  <div id="clubInfo" class="club-info">
+    <p>Select a club to see details.</p>
+  </div>
+
+  <script>
+    const clubs = {
+      "Glee Club": {
+        "Description": "Offers different vocal techniques and exercises.",
+        "Meeting Time": "Mondays and Fridays at 3:00-4:30 PM",
+        "Club Moderator": "Mr. Denver Martin",
+        "Number of Members": 30
+      },
+      "Math Club": {
+        "Description": "Provides opportunities to develop creative and inventive faculties.",
+        "Meeting Time": "Mondays at 2:30-3:00 PM",
+        "Club Moderator": "Mr. Nicole Gabuya",
+        "Number of Members": 15
+      },
+      "Communication Arts Club": {
+        "Description": "Improves communication skills through debates, public speaking, and journalism.",
+        "Meeting Time": "Wednesdays and Fridays at 03:00-04:00 PM",
+        "Club Moderator": "Ms. Yannis Fernandez",
+        "Number of Members": 18
+      },
+      "Marching Band": {
+        "Description": "Instrumental performances and parades.",
+        "Meeting Time": "Tuesdays and Wednesdays at 03:00-04:30 PM",
+        "Club Moderator": "Mr. Emilio Alumno",
+        "Number of Members": 35
+      },
+      "Dance Club": {
+        "Description": "Emphasizes high energy, music, and offers social experience.",
+        "Meeting Time": "Tuesdays at 03:00-05:00 PM",
+        "Club Moderator": "Mr. Alfred Cases",
+        "Number of Members": 27
+      },
+      "Science Club": {
+        "Description": "Explores experiments, research, and scientific discussions.",
+        "Meeting Time": "Tuesdays at 03:00-04:00 PM",
+        "Club Moderator": "Ms. Jameelyn Maramag",
+        "Number of Members": 15
+      }
+    };
+
+    function showClub() {
+      // This function gets the selected club name from the dropdown, looks up its details in the 'clubs' object, builds an HTML string with the club information, then displays it inside the 'clubInfo' div.
+
+      const clubName = document.getElementById("clubDropdown").value;
+      const infoDiv = document.getElementById("clubInfo");
+
+      if (clubName && clubs[clubName]) {
+        let html = `<h3>${clubName}</h3>`;
+        const info = clubs[clubName];
+        for (let key in info) {
+          html += `<p><strong>${key}:</strong> ${info[key]}</p>`;
+        }
+        infoDiv.innerHTML = html;
+      } else {
+        infoDiv.innerHTML = "<p>Select a club to see details.</p>";
+      }
+    }
+  </script>
+</body>
+</html>
